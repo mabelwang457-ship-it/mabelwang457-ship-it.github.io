@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>献给妈妈 · 生日快乐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f7f1e8;
+      --cream-deep: #ebe3d6;
+      --ink: #4a4238;
+      --ink-soft: #6b6358;
+      --accent: #c4a574;
+      --accent-soft: #d9c9a8;
+      --paper: #fffdf8;
+      --shadow: rgba(74, 66, 56, 0.12);
+      --radius-a: 18px 22px 16px 20px;
+      --radius-b: 14px 18px 20px 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "ZCOOL XiaoWei", "PingFang SC", "Microsoft YaHei", serif;
+      color: var(--ink);
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(255, 252, 245, 0.9), transparent 50%),
+        radial-gradient(ellipse 80% 50% at 100% 100%, rgba(212, 196, 168, 0.25), transparent 45%),
+        radial-gradient(ellipse 60% 40% at 0% 80%, rgba(196, 165, 116, 0.12), transparent 40%);
+      line-height: 1.65;
+      padding: clamp(1rem, 4vw, 2rem);
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+      padding: clamp(1rem, 3vw, 1.5rem);
+      background: rgba(255, 253, 248, 0.65);
+      border-radius: var(--radius-a);
+      border: 2px dashed rgba(196, 165, 116, 0.45);
+      box-shadow: 0 4px 24px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    header h1 {
+      margin: 0 0 0.35em;
+      font-family: "Ma Shan Zheng", cursive;
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.08em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+    }
+
+    section {
+      margin-bottom: clamp(1.75rem, 5vw, 2.5rem);
+    }
+
+    .card {
+      background: rgba(255, 253, 248, 0.85);
+      border-radius: var(--radius-b);
+      border: 2px solid rgba(196, 165, 116, 0.35);
+      box-shadow: 0 6px 28px var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      padding: clamp(1.1rem, 3.5vw, 1.5rem);
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: inherit;
+      border: 1px dashed rgba(107, 99, 88, 0.12);
+      pointer-events: none;
+    }
+
+    .section-title {
+      font-family: "Ma Shan Zheng", cursive;
+      font-size: clamp(1.35rem, 4vw, 1.65rem);
+      margin: 0 0 1rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title span {
+      font-size: 1.1em;
+      opacity: 0.85;
+    }
+
+    /* —— 音乐播放器 —— */
+    .player-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .player-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: linear-gradient(145deg, #fffef9, var(--cream-deep));
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 12px var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .player-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 5px 18px rgba(196, 165, 116, 0.35);
+    }
+
+    .player-btn:active {
+      transform: scale(0.97);
+    }
+
+    .player-btn svg {
+      width: 26px;
+      height: 26px;
+      margin-left: 3px;
+    }
+
+    .player-btn.is-playing svg {
+      margin-left: 0;
+    }
+
+    .player-info {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .player-info strong {
+      display: block;
+      font-family: "Ma Shan Zheng", cursive;
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+    }
+
+    .player-info small {
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+    }
+
+    .player-bar {
+      margin-top: 0.65rem;
+      height: 8px;
+      background: var(--cream-deep);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(196, 165, 116, 0.25);
+    }
+
+    .player-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+      border-radius: inherit;
+      transition: width 0.1s linear;
+    }
+
+    .player-time {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      margin-top: 0.35rem;
+    }
+
+    /* —— 唱片机视觉 —— */
+    .player-wrap {
+      gap: 1.1rem;
+    }
+
+    .turntable {
+      width: 118px;
+      height: 118px;
+      border-radius: 22px 26px 20px 24px;
+      background: linear-gradient(145deg, rgba(255, 253, 248, 0.95), rgba(235, 227, 214, 0.9));
+      border: 2px solid rgba(196, 165, 116, 0.35);
+      box-shadow: 0 8px 28px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      position: relative;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+    }
+
+    .vinyl {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 253, 248, 0.95) 0 8px, transparent 9px),
+        radial-gradient(circle at 50% 50%, rgba(196, 165, 116, 0.65) 0 14px, transparent 15px),
+        repeating-radial-gradient(circle at 50% 50%, rgba(20, 18, 16, 0.18) 0 1px, rgba(20, 18, 16, 0.04) 2px 4px),
+        radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.25), transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(47, 41, 36, 0.92), rgba(28, 24, 21, 0.95));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      transform-origin: 50% 50%;
+      animation: vinylSpin 2.6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .turntable.is-playing .vinyl {
+      animation-play-state: running;
+    }
+
+    @keyframes vinylSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vinyl::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(255, 253, 248, 0.12);
+      pointer-events: none;
+    }
+
+    .tonearm {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 44px;
+      height: 44px;
+      transform-origin: 85% 15%;
+      transform: rotate(-22deg);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+      pointer-events: none;
+      opacity: 0.95;
+    }
+
+    .turntable.is-playing .tonearm {
+      transform: rotate(6deg);
+    }
+
+    .tonearm::before {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 12px;
+      width: 34px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 253, 248, 0.75), rgba(196, 165, 116, 0.75));
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      transform: rotate(20deg);
+    }
+
+    .tonearm::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(74, 66, 56, 0.9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    @media (max-width: 420px) {
+      .turntable {
+        width: 104px;
+        height: 104px;
+      }
+      .vinyl {
+        width: 82px;
+        height: 82px;
+      }
+    }
+
+    /* —— 照片画廊 3x3 —— */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(0.45rem, 2vw, 0.65rem);
+    }
+
+    .gallery button {
+      position: relative;
+      aspect-ratio: 1;
+      padding: 0;
+      border: none;
+      border-radius: 12px 16px 14px 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--cream-deep);
+      box-shadow: 0 4px 14px var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery button:hover,
+    .gallery button:focus-visible {
+      transform: translateY(-2px) rotate(-0.5deg);
+      box-shadow: 0 8px 22px rgba(196, 165, 116, 0.35);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .gallery button img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 灯箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(45, 40, 35, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-inner {
+      max-width: min(92vw, 900px);
+      max-height: min(88vh, 900px);
+      position: relative;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: min(88vh, 900px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px 12px 10px 14px;
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+      border: 3px solid rgba(255, 253, 248, 0.9);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 253, 248, 0.7);
+      background: rgba(255, 253, 248, 0.12);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, transform 0.2s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255, 253, 248, 0.26);
+      transform: translateY(-50%) scale(1.04);
+    }
+
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(0.98);
+    }
+
+    .lightbox-prev {
+      left: -56px;
+    }
+
+    .lightbox-next {
+      right: -56px;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      left: 50%;
+      top: -44px;
+      transform: translateX(-50%);
+      color: rgba(255, 253, 248, 0.9);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 253, 248, 0.35);
+      background: rgba(255, 253, 248, 0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    @media (max-width: 760px) {
+      .lightbox-prev {
+        left: 0;
+      }
+      .lightbox-next {
+        right: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .lightbox-counter {
+        top: auto;
+        bottom: calc(100% + 10px);
+      }
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 253, 248, 0.6);
+      background: rgba(255, 253, 248, 0.15);
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 253, 248, 0.3);
+    }
+
+    @media (max-width: 520px) {
+      .lightbox-close {
+        top: auto;
+        bottom: calc(100% + 10px);
+        right: 50%;
+        transform: translateX(50%);
+      }
+    }
+
+    /* —— 手写信 —— */
+    .letter-scene {
+      perspective: 1400px;
+      padding: 0.5rem 0 1rem;
+    }
+
+    .letter-paper {
+      transform-origin: 50% 100%;
+      background: var(--paper);
+      border-radius: 4px 6px 5px 7px;
+      border: 1px solid rgba(196, 165, 116, 0.4);
+      box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.9) inset,
+        0 12px 40px var(--shadow),
+        0 0 0 1px rgba(74, 66, 56, 0.06);
+      background-image:
+        linear-gradient(rgba(196, 165, 116, 0.06) 1px, transparent 1px);
+      background-size: 100% 1.65em;
+      background-position: 0 0.85em;
+      padding: clamp(1.25rem, 4vw, 2rem) clamp(1.1rem, 4vw, 1.75rem);
+      min-height: 220px;
+      opacity: 0;
+      transform: translateY(28px) rotate(2.2deg);
+    }
+
+    .letter-paper.is-ready {
+      animation: letterEnter 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+    }
+
+    @keyframes letterEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) rotate(2.2deg);
+        filter: blur(1px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+        filter: blur(0);
+      }
+    }
+
+    .letter-meta {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+      font-family: "Ma Shan Zheng", cursive;
+      font-size: 1.1rem;
+    }
+
+    .letter-body {
+      font-family: "Ma Shan Zheng", cursive;
+      font-size: clamp(1.15rem, 3.8vw, 1.45rem);
+      line-height: 1.85;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .letter-body .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent);
+      margin-left: 1px;
+      vertical-align: -0.12em;
+      animation: blink 0.9s step-end infinite;
+    }
+
+    .letter-body.is-done .caret {
+      display: none;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .letter-hint {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      padding-top: 0.5rem;
+    }
+
+    .autoplay-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 1rem;
+      transform: translateX(-50%) translateY(16px);
+      width: min(calc(100vw - 2rem), 520px);
+      z-index: 1100;
+      padding: 0.85rem 1rem;
+      border-radius: 14px 18px 16px 15px;
+      background: rgba(74, 66, 56, 0.9);
+      color: #fffdf8;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      font-size: 0.92rem;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .autoplay-hint.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bamboo-surprise-btn {
+      position: fixed;
+      right: clamp(0.45rem, 2.2vw, 1rem);
+      bottom: clamp(0.6rem, 2.8vw, 1.2rem);
+      z-index: 1200;
+      border: none;
+      background: transparent;
+      color: #5b7d4b;
+      cursor: pointer;
+      padding: 0.2rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.18rem;
+      opacity: 0.72;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bamboo-surprise-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .bamboo-icon {
+      width: 26px;
+      height: 50px;
+      position: relative;
+    }
+
+    .bamboo-icon::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 0;
+      width: 4px;
+      height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #7ea969, #5f8b4f);
+      box-shadow: 0 12px 0 #7ea969, 0 24px 0 #5f8b4f, 0 36px 0 #7ea969;
+    }
+
+    .bamboo-icon::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 10px;
+      width: 20px;
+      height: 28px;
+      border-radius: 20px 4px 20px 4px;
+      border: 2px solid #6a9957;
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      transform: rotate(-22deg);
+    }
+
+    .bamboo-text {
+      font-size: 0.72rem;
+      color: rgba(74, 66, 56, 0.78);
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .love-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(circle at 50% 60%, rgba(255, 250, 244, 0.15), rgba(64, 42, 46, 0.48));
+    }
+
+    .love-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .love-msg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      color: #fffaf3;
+      font-family: "Ma Shan Zheng", cursive;
+      font-size: clamp(1.6rem, 8vw, 3rem);
+      letter-spacing: 0.08em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .love-overlay.is-open .love-msg {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    .heart-field {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(255, 186, 210, 0.9);
+      font-size: clamp(16px, 3vw, 30px);
+      animation: floatHeart linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.15);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>献给最爱的妈妈</h1>
+      <p>愿岁月温柔待你，生日快乐。</p>
+    </header>
+
+    <section aria-labelledby="music-title">
+      <div class="card">
+        <h2 class="section-title" id="music-title"><span>♪</span> 背景音乐</h2>
+        <div class="player-wrap">
+          <div class="turntable" id="turntable" aria-hidden="true">
+            <div class="vinyl"></div>
+            <div class="tonearm"></div>
+          </div>
+          <button type="button" class="player-btn" id="playBtn" aria-label="播放或暂停">
+            <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <div class="player-info">
+            <strong>给妈妈的歌</strong>
+            <small>请将下方音频地址换成你的音乐文件（本地或链接）</small>
+            <div class="player-bar" aria-hidden="true"><div class="player-bar-fill" id="progressFill"></div></div>
+            <div class="player-time"><span id="timeCur">0:00</span><span id="timeDur">0:00</span></div>
+          </div>
+        </div>
+        <!-- 本地音频文件 -->
+        <audio id="bgAudio" preload="metadata" autoplay playsinline loop>
+          <source src="./Mabel180224 - 阿楚姑娘.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </section>
+
+    <section aria-labelledby="gallery-title">
+      <div class="card">
+        <h2 class="section-title" id="gallery-title"><span>✿</span> 我们的瞬间</h2>
+        <div class="gallery" id="gallery" role="list"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="letter-title">
+      <div class="card">
+        <h2 class="section-title" id="letter-title"><span>✉</span> 一封信</h2>
+        <div class="letter-scene">
+          <div class="letter-paper" id="letterPaper">
+            <div class="letter-body" id="letterBody" aria-live="polite"><span class="caret" aria-hidden="true"></span></div>
+          </div>
+        </div>
+        <p class="letter-hint">信纸展开后，文字会逐字出现。向下滑动即可开始。</p>
+      </div>
+    </section>
+
+    <footer>Creater : 爱你的个个</footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大查看照片" hidden>
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">&times;</button>
+      <div class="lightbox-counter" id="lightboxCounter" aria-hidden="true">1 / 1</div>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张">‹</button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张">›</button>
+      <img src="" alt="妈妈的照片" id="lightboxImg" />
+    </div>
+  </div>
+
+  <div class="autoplay-hint" id="autoplayHint" hidden>
+    浏览器拦截了自动播放。请点击页面任意位置，让音乐开始播放。
+  </div>
+
+  <button type="button" class="bamboo-surprise-btn" id="bambooSurpriseBtn" aria-label="点击有惊喜">
+    <span class="bamboo-icon" aria-hidden="true"></span>
+    <span class="bamboo-text">点击有惊喜</span>
+  </button>
+
+  <div class="love-overlay" id="loveOverlay" hidden aria-live="polite">
+    <div class="heart-field" id="heartField"></div>
+    <div class="love-msg">妈妈，我爱你</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========== 配置：请按需修改 ========== */
+      /** 画廊：按顺序加载 images/mom1.jpg … mom12.jpg，仅显示能成功加载的文件 */
+      var GALLERY_COUNT = 12;
+      var GALLERY_ALT = "妈妈的照片";
+
+      var LETTER_FULL_TEXT =
+        "亲爱的妈妈：\n\n" +
+        "见字如面！\n" +
+        "首先呢，先祝你生日快乐！\n" +
+        "我们共同相伴的时光，又缓缓往前走了一年。\n" +
+        "给你写这封信的时候，我还有五十分钟就要去面试了。我虽然已经做好了所有准备，但是还是很紧张。所以这个时候给你写信最好了！有妈妈陪伴的话，我肯定会状态很好的面对人生中的所有挑战！\n" +
+        "礼物的灵感其实昨天才有哈哈，因为我在昨天做出了人生中第一个可以交互并且嵌入人工智能大模型的网页，这个也是我今天面试时要介绍的产品。所以我就想，可以给妈妈做一个网站，作为送给你的生日礼物。每年的礼物准备真的是绞尽脑汁哈哈，但谁让我是个小天才呢，总是能够想出特别好的想法！\n" +
+        "其实在准备素材的时候就要落泪了，我登上了很久没有登上的QQ空间，翻看我小时候我们拍的照片，再翻我的朋友圈，发现上大学后，我们的合照少了很多。在朋友圈翻了好久，发现合照还是上大学前拍的。时间和距离真实可怕的东西！\n" +
+        "为什么想落泪呢，因为看到12年前咱俩的合照，发现妈妈那个时候好年轻好年轻，稚嫩的脸庞就像现在的二十多岁的我一样。妈妈在那么稚嫩的样子时就做了我的妈妈，真的是超级厉害的吧！我无法想象你做了什么样的心里准备和决定，鼓起勇气使用自己创造一个新生命的魔法。妈妈，你好勇敢！\n" +
+        "妈妈，我们的人生就好像一个莫比乌斯环，在二十多岁的年纪，我好像终于走到了能够和你进入同一纬度的交叉点。我总是情不自禁的想，二十几岁的妈妈，那时候会想些什么呢。她知道，自己会创造出一个生命吗。\n" +
+        "感觉进入二十岁后，我的人生按下了加速键。妈妈在我生活中的占比不再那么大了，我也看到了更多自主探索的世界，但是找不到方向和走不动的时候，我还是会下意识地寻找妈妈的身影。而且，每次和妈妈建立了联系后，一切的困难好像都迎刃而解了。\n" +
+        "别人都说十七岁是雨季，但我不止一次和别人说过，我在二十岁这年，流了最多的眼泪。\n" +
+        "都说二十几岁是人生的奥德赛时期，妈妈，我会带着你给我的勇气和无尽的创造力，从容的走进我的奥德赛时期。\n" +
+        "最后的最后，妈妈，我爱你。\n" +
+        "生日快乐！\n\n" +
+        "爱你的女儿 天琪";
+
+      var TYPE_SPEED_MS = 60;
+      var ENTER_MS = 900;
+      /* ===================================== */
+
+      var audio = document.getElementById("bgAudio");
+      var playBtn = document.getElementById("playBtn");
+      var iconPlay = document.getElementById("iconPlay");
+      var iconPause = document.getElementById("iconPause");
+      var turntable = document.getElementById("turntable");
+      var progressFill = document.getElementById("progressFill");
+      var timeCur = document.getElementById("timeCur");
+      var timeDur = document.getElementById("timeDur");
+      var galleryEl = document.getElementById("gallery");
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var lightboxClose = document.getElementById("lightboxClose");
+      var lightboxPrev = document.getElementById("lightboxPrev");
+      var lightboxNext = document.getElementById("lightboxNext");
+      var lightboxCounter = document.getElementById("lightboxCounter");
+      var autoplayHint = document.getElementById("autoplayHint");
+      var bambooSurpriseBtn = document.getElementById("bambooSurpriseBtn");
+      var loveOverlay = document.getElementById("loveOverlay");
+      var heartField = document.getElementById("heartField");
+      var letterPaper = document.getElementById("letterPaper");
+      var letterBody = document.getElementById("letterBody");
+      var needsUserGestureForAudio = false;
+      var heartTimer = null;
+      var heartSpawnTimer = null;
+
+      var galleryItems = [];
+      var lightboxIndex = 0;
+      var touchStartX = 0;
+      var touchStartY = 0;
+      var isTrackingSwipe = false;
+
+      function clampIndex(i, len) {
+        if (len <= 0) return 0;
+        var m = i % len;
+        return m < 0 ? m + len : m;
+      }
+
+      function showLightboxAt(index) {
+        if (!galleryItems || galleryItems.length === 0) return;
+        lightboxIndex = clampIndex(index, galleryItems.length);
+        var src = galleryItems[lightboxIndex].url;
+        lightboxImg.src = src;
+        lightboxImg.alt = GALLERY_ALT;
+        if (lightboxCounter) {
+          lightboxCounter.textContent = lightboxIndex + 1 + " / " + galleryItems.length;
+        }
+      }
+
+      function openLightboxAt(index) {
+        showLightboxAt(index);
+        lightbox.hidden = false;
+        requestAnimationFrame(function () {
+          lightbox.classList.add("is-open");
+        });
+        document.body.style.overflow = "hidden";
+      }
+
+      function showAutoplayHint(message) {
+        if (message) {
+          autoplayHint.textContent = message;
+        }
+        autoplayHint.hidden = false;
+        requestAnimationFrame(function () {
+          autoplayHint.classList.add("is-visible");
+        });
+      }
+
+      function hideAutoplayHint() {
+        autoplayHint.classList.remove("is-visible");
+        window.setTimeout(function () {
+          if (!autoplayHint.classList.contains("is-visible")) {
+            autoplayHint.hidden = true;
+          }
+        }, 250);
+      }
+
+      function requestAudioStart() {
+        return audio.play().then(function () {
+          needsUserGestureForAudio = false;
+          hideAutoplayHint();
+        });
+      }
+
+      function handleFirstUserGesture() {
+        if (!needsUserGestureForAudio) return;
+        requestAudioStart().catch(function () {
+          showAutoplayHint("浏览器仍未允许播放，请再点一次页面或检查音频文件是否存在。");
+        });
+      }
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function syncPlayUi() {
+        var playing = !audio.paused;
+        playBtn.classList.toggle("is-playing", playing);
+        iconPlay.style.display = playing ? "none" : "block";
+        iconPause.style.display = playing ? "block" : "none";
+        playBtn.setAttribute("aria-label", playing ? "暂停" : "播放");
+        if (turntable) turntable.classList.toggle("is-playing", playing);
+      }
+
+      playBtn.addEventListener("click", function () {
+        if (audio.paused) {
+          requestAudioStart().catch(function () {
+            needsUserGestureForAudio = true;
+            showAutoplayHint("请点击页面任意位置，开始播放送给妈妈的歌。");
+          });
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener("play", syncPlayUi);
+      audio.addEventListener("pause", syncPlayUi);
+      audio.addEventListener("play", hideAutoplayHint);
+      audio.addEventListener("timeupdate", function () {
+        var d = audio.duration;
+        var c = audio.currentTime;
+        if (isFinite(d) && d > 0) {
+          progressFill.style.width = (c / d) * 100 + "%";
+        }
+        timeCur.textContent = formatTime(c);
+      });
+      audio.addEventListener("loadedmetadata", function () {
+        timeDur.textContent = formatTime(audio.duration);
+      });
+      audio.addEventListener("error", function () {
+        showAutoplayHint("音乐文件加载失败，请确认 `Mabel180224 - 阿楚姑娘.mp3` 在项目根目录中。");
+      });
+
+      document.addEventListener("click", handleFirstUserGesture, { passive: true });
+      document.addEventListener("touchstart", handleFirstUserGesture, { passive: true });
+      document.addEventListener("keydown", handleFirstUserGesture);
+
+      function probeImage(url) {
+        return new Promise(function (resolve) {
+          var img = new Image();
+          img.onload = function () {
+            resolve(true);
+          };
+          img.onerror = function () {
+            resolve(false);
+          };
+          img.src = url;
+        });
+      }
+
+      function buildGallery() {
+        var tasks = [];
+        var n;
+        for (n = 1; n <= GALLERY_COUNT; n++) {
+          (function (index) {
+            var url = "images/mom" + index + ".jpg";
+            tasks.push(
+              probeImage(url).then(function (ok) {
+                return ok ? { index: index, url: url } : null;
+              })
+            );
+          })(n);
+        }
+        Promise.all(tasks).then(function (results) {
+          var items = results
+            .filter(function (x) {
+              return x !== null;
+            })
+            .sort(function (a, b) {
+              return a.index - b.index;
+            });
+
+          if (items.length === 0) {
+            var empty = document.createElement("p");
+            empty.className = "letter-hint";
+            empty.style.margin = "0";
+            empty.textContent =
+              "未找到照片。请在 images 文件夹中放入 mom1.jpg、mom2.jpg 等（至 mom12.jpg），然后通过本地服务器打开本页面。";
+            galleryEl.appendChild(empty);
+            return;
+          }
+
+          galleryItems = items.slice();
+
+          items.forEach(function (item) {
+            var src = item.url;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.setAttribute("role", "listitem");
+            btn.setAttribute("aria-label", "查看" + GALLERY_ALT);
+            var img = document.createElement("img");
+            img.src = src;
+            img.alt = GALLERY_ALT;
+            img.loading = "lazy";
+            btn.appendChild(img);
+            btn.addEventListener("click", function () {
+              openLightboxAt(item.index - 1);
+            });
+            galleryEl.appendChild(btn);
+          });
+        });
+      }
+
+      buildGallery();
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        document.body.style.overflow = "";
+        setTimeout(function () {
+          lightbox.hidden = true;
+        }, 300);
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxPrev.addEventListener("click", function (e) {
+        e.stopPropagation();
+        showLightboxAt(lightboxIndex - 1);
+      });
+      lightboxNext.addEventListener("click", function (e) {
+        e.stopPropagation();
+        showLightboxAt(lightboxIndex + 1);
+      });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "ArrowLeft") showLightboxAt(lightboxIndex - 1);
+        if (e.key === "ArrowRight") showLightboxAt(lightboxIndex + 1);
+      });
+
+      lightbox.addEventListener(
+        "touchstart",
+        function (e) {
+          if (!lightbox.classList.contains("is-open")) return;
+          if (!e.touches || e.touches.length !== 1) return;
+          var t = e.touches[0];
+          touchStartX = t.clientX;
+          touchStartY = t.clientY;
+          isTrackingSwipe = true;
+        },
+        { passive: true }
+      );
+
+      function spawnHeart() {
+        if (!heartField) return;
+        var heart = document.createElement("span");
+        heart.className = "heart";
+        heart.textContent = Math.random() > 0.4 ? "❤" : "♥";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = 2.8 + Math.random() * 2.3 + "s";
+        heart.style.fontSize = 16 + Math.random() * 18 + "px";
+        heartField.appendChild(heart);
+        window.setTimeout(function () {
+          heart.remove();
+        }, 5600);
+      }
+
+      function stopLoveOverlay() {
+        if (heartSpawnTimer) {
+          clearInterval(heartSpawnTimer);
+          heartSpawnTimer = null;
+        }
+        if (heartTimer) {
+          clearTimeout(heartTimer);
+          heartTimer = null;
+        }
+        loveOverlay.classList.remove("is-open");
+        window.setTimeout(function () {
+          loveOverlay.hidden = true;
+          heartField.innerHTML = "";
+        }, 350);
+      }
+
+      function startLoveOverlay() {
+        if (!loveOverlay || !heartField) return;
+        if (heartSpawnTimer) {
+          clearInterval(heartSpawnTimer);
+          heartSpawnTimer = null;
+        }
+        if (heartTimer) {
+          clearTimeout(heartTimer);
+          heartTimer = null;
+        }
+        loveOverlay.hidden = false;
+        requestAnimationFrame(function () {
+          loveOverlay.classList.add("is-open");
+        });
+        var i;
+        for (i = 0; i < 14; i++) {
+          window.setTimeout(spawnHeart, i * 80);
+        }
+        heartSpawnTimer = window.setInterval(spawnHeart, 180);
+        heartTimer = window.setTimeout(stopLoveOverlay, 4200);
+      }
+
+      if (bambooSurpriseBtn) {
+        bambooSurpriseBtn.addEventListener("click", function () {
+          startLoveOverlay();
+        });
+      }
+
+      if (loveOverlay) {
+        loveOverlay.addEventListener("click", stopLoveOverlay);
+      }
+
+      lightbox.addEventListener(
+        "touchmove",
+        function (e) {
+          if (!isTrackingSwipe) return;
+          if (!e.touches || e.touches.length !== 1) return;
+          var t = e.touches[0];
+          var dx = t.clientX - touchStartX;
+          var dy = t.clientY - touchStartY;
+          if (Math.abs(dy) > Math.abs(dx)) {
+            isTrackingSwipe = false;
+          }
+        },
+        { passive: true }
+      );
+
+      lightbox.addEventListener(
+        "touchend",
+        function (e) {
+          if (!isTrackingSwipe) return;
+          isTrackingSwipe = false;
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          var t = e.changedTouches[0];
+          var dx = t.clientX - touchStartX;
+          var dy = t.clientY - touchStartY;
+          if (Math.abs(dy) > 50) return;
+          if (dx > 45) showLightboxAt(lightboxIndex - 1);
+          if (dx < -45) showLightboxAt(lightboxIndex + 1);
+        },
+        { passive: true }
+      );
+
+      var letterStarted = false;
+      var typeTimer = null;
+
+      function startLetterSequence() {
+        if (letterStarted) return;
+        letterStarted = true;
+        letterPaper.classList.add("is-ready");
+
+        window.setTimeout(function () {
+          runTypewriter();
+        }, Math.min(ENTER_MS, 900) * 0.55);
+      }
+
+      function runTypewriter() {
+        var full = LETTER_FULL_TEXT;
+        var i = 0;
+        letterBody.innerHTML = '<span class="caret" aria-hidden="true"></span>';
+
+        function tick() {
+          if (i >= full.length) {
+            letterBody.classList.add("is-done");
+            var caretEl = letterBody.querySelector(".caret");
+            if (caretEl) caretEl.remove();
+            return;
+          }
+          var ch = full.charAt(i);
+          var textNode = document.createTextNode(ch);
+          letterBody.insertBefore(textNode, letterBody.querySelector(".caret"));
+          i++;
+          var delay = ch === "\n" ? TYPE_SPEED_MS * 2 : TYPE_SPEED_MS;
+          typeTimer = window.setTimeout(tick, delay);
+        }
+
+        tick();
+      }
+
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting && en.intersectionRatio > 0.2) {
+                startLetterSequence();
+                obs.disconnect();
+              }
+            });
+          },
+          { threshold: [0, 0.2, 0.35] }
+        );
+        obs.observe(letterPaper);
+      } else {
+        startLetterSequence();
+      }
+
+      syncPlayUi();
+      requestAudioStart().catch(function () {
+        needsUserGestureForAudio = true;
+        showAutoplayHint();
+      });
+    })();
+  </script>
+</body>
+</html>
